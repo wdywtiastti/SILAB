@@ -1,32 +1,11 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Generation Time: Nov 27, 2026 at 01:09 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.0.30
-
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
 -- Database: `silab`
---
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `alternatif_rekomendasi`
---
-
 CREATE TABLE `alternatif_rekomendasi` (
   `id_alternatif_rekomendasi` bigint(20) UNSIGNED NOT NULL,
   `id_rekomendasi` bigint(20) UNSIGNED NOT NULL,
@@ -35,12 +14,8 @@ CREATE TABLE `alternatif_rekomendasi` (
   `status` varchar(30) NOT NULL DEFAULT 'Menunggu'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
 
---
 -- Table structure for table `aturan`
---
-
 CREATE TABLE `aturan` (
   `id_aturan` bigint(20) UNSIGNED NOT NULL,
   `nama_kelompok` varchar(100) NOT NULL,
@@ -49,19 +24,11 @@ CREATE TABLE `aturan` (
   `catatan` text DEFAULT NULL
 ) ;
 
---
 -- Dumping data for table `aturan`
---
-
 INSERT INTO `aturan` (`id_aturan`, `nama_kelompok`, `bobot`, `waktu_dibuat`, `catatan`) VALUES
 (1, 'Kategori Kegiatan', 50.00, '2026-11-19 05:57:35', '');
 
--- --------------------------------------------------------
-
---
 -- Table structure for table `aturan_kriteria`
---
-
 CREATE TABLE `aturan_kriteria` (
   `id_aturan_kriteria` bigint(20) UNSIGNED NOT NULL,
   `id_aturan` bigint(20) UNSIGNED NOT NULL,
@@ -71,22 +38,15 @@ CREATE TABLE `aturan_kriteria` (
   `catatan` text DEFAULT NULL
 ) ;
 
---
 -- Dumping data for table `aturan_kriteria`
---
-
 INSERT INTO `aturan_kriteria` (`id_aturan_kriteria`, `id_aturan`, `nama_kriteria`, `bobot`, `waktu_dibuat`, `catatan`) VALUES
 (7, 1, 'Kelas Pengganti', 40.00, '2026-11-27 08:06:53', ''),
 (8, 1, 'Rapat Asisten', 30.00, '2026-11-27 08:07:06', ''),
 (9, 1, 'HMTI', 20.00, '2026-11-27 08:07:18', ''),
 (10, 1, 'Belajar Mandiri', 10.00, '2026-11-27 08:07:33', '');
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `booking`
---
-
 CREATE TABLE `booking` (
   `id_booking` bigint(20) UNSIGNED NOT NULL,
   `id_pengajuan` bigint(20) UNSIGNED NOT NULL,
@@ -161,13 +121,9 @@ INSERT INTO `fasilitas` (`id_fasilitas`, `nama_fasilitas`, `kapasitas_maksimum`,
 (4, 'PC', 32, 30.00, '2026-11-19 06:44:16', 'ds', 50.00),
 (5, 'Mouse', 20, 15.00, '2026-11-19 17:36:34', '', 50.00),
 (6, 'keyboard', 20, 5.00, '2026-11-20 14:35:15', '', 50.00);
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `konflik`
---
-
 CREATE TABLE `konflik` (
   `id_konflik` bigint(20) UNSIGNED NOT NULL,
   `id_user_laboran` bigint(20) UNSIGNED NOT NULL,
@@ -178,13 +134,9 @@ CREATE TABLE `konflik` (
   `waktu_dikirim` datetime DEFAULT NULL,
   `waktu_ditetapkan` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `pengajuan`
---
-
 CREATE TABLE `pengajuan` (
   `id_pengajuan` bigint(20) UNSIGNED NOT NULL,
   `id_user` bigint(20) UNSIGNED NOT NULL,
@@ -195,10 +147,7 @@ CREATE TABLE `pengajuan` (
   `waktu_dibuat` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
 -- Dumping data for table `pengajuan`
---
-
 INSERT INTO `pengajuan` (`id_pengajuan`, `id_user`, `nama_kegiatan`, `waktu_mulai`, `waktu_selesai`, `status`, `waktu_dibuat`) VALUES
 (1, 3, 'Praktikum Pemrograman Dasar', '2026-10-08 10:00:00', '2026-10-08 12:00:00', 'Disetujui', '2026-09-26 09:00:00'),
 (2, 4, 'Praktikum Basis Data', '2026-10-09 08:00:00', '2026-10-09 12:00:00', 'Disetujui', '2026-09-27 11:15:00'),
@@ -251,32 +200,21 @@ INSERT INTO `pengajuan` (`id_pengajuan`, `id_user`, `nama_kegiatan`, `waktu_mula
 (49, 7, 'Uji Kompetensi Komputer - Sesi 3', '2026-11-26 09:00:00', '2026-11-26 11:00:00', 'ditolak', '2026-11-24 08:00:00'),
 (50, 8, 'Praktikum Algoritma dan Pemrograman - Sesi 3', '2026-12-03 09:00:00', '2026-12-03 12:00:00', 'Menunggu', '2026-11-25 14:45:00'),
 (51, 9, 'Rapat Asisten untuk bahas seminar praktikum pemrograman terstruktur', '2026-11-27 08:11:00', '2026-11-27 10:08:00', 'disetujui', '2026-11-27 08:10:12');
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `pengajuan_aturan`
---
-
 CREATE TABLE `pengajuan_aturan` (
   `id_pengajuan_aturan` bigint(20) UNSIGNED NOT NULL,
   `id_pengajuan` bigint(20) UNSIGNED NOT NULL,
   `id_aturan_kriteria` bigint(20) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
 -- Dumping data for table `pengajuan_aturan`
---
-
 INSERT INTO `pengajuan_aturan` (`id_pengajuan_aturan`, `id_pengajuan`, `id_aturan_kriteria`) VALUES
 (1, 51, 8);
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `pengajuan_fasilitas`
---
-
 CREATE TABLE `pengajuan_fasilitas` (
   `id_pengajuan_fasilitas` bigint(20) UNSIGNED NOT NULL,
   `id_pengajuan` bigint(20) UNSIGNED NOT NULL,
@@ -284,131 +222,45 @@ CREATE TABLE `pengajuan_fasilitas` (
   `jumlah` int(11) NOT NULL
 ) ;
 
---
 -- Dumping data for table `pengajuan_fasilitas`
---
-
 INSERT INTO `pengajuan_fasilitas` (`id_pengajuan_fasilitas`, `id_pengajuan`, `id_fasilitas`, `jumlah`) VALUES
-(98, 1, 4, 1),
-(99, 2, 2, 1),
-(100, 2, 4, 1),
-(101, 3, 6, 2),
-(102, 3, 4, 1),
-(103, 4, 6, 2),
-(104, 4, 2, 1),
-(105, 5, 5, 2),
-(106, 6, 2, 1),
-(107, 7, 2, 1),
-(108, 7, 5, 2),
-(109, 7, 4, 1),
-(110, 8, 2, 1),
-(111, 9, 6, 2),
-(112, 9, 5, 2),
-(113, 9, 2, 1),
-(114, 10, 2, 1),
-(115, 11, 2, 1),
-(116, 12, 2, 1),
-(117, 12, 5, 2),
-(118, 12, 6, 2),
-(119, 13, 2, 1),
-(120, 13, 5, 2),
-(121, 14, 2, 1),
-(122, 15, 2, 1),
-(123, 15, 4, 1),
-(124, 15, 5, 2),
-(125, 16, 4, 1),
-(126, 16, 5, 2),
-(127, 17, 5, 2),
-(128, 17, 2, 1),
-(129, 17, 4, 1),
-(130, 18, 4, 1),
-(131, 18, 5, 2),
-(132, 19, 5, 2),
-(133, 19, 4, 1),
-(134, 19, 6, 2),
-(135, 20, 2, 1),
-(136, 21, 2, 1),
-(137, 21, 6, 2),
-(138, 22, 4, 1),
-(139, 22, 5, 2),
-(140, 22, 6, 2),
-(141, 23, 5, 2),
-(142, 24, 4, 1),
-(143, 25, 5, 2),
-(144, 25, 2, 1),
-(145, 26, 5, 2),
-(146, 26, 6, 2),
-(147, 27, 2, 1),
-(148, 27, 5, 2),
-(149, 27, 4, 1),
-(150, 28, 2, 1),
-(151, 28, 6, 2),
-(152, 28, 4, 1),
-(153, 29, 2, 1),
-(154, 30, 4, 1),
-(155, 30, 6, 2),
-(156, 30, 5, 2),
-(157, 31, 4, 1),
-(158, 31, 5, 2),
-(159, 31, 6, 2),
-(160, 32, 5, 2),
-(161, 33, 6, 2),
-(162, 33, 4, 1),
-(163, 33, 2, 1),
-(164, 34, 6, 2),
-(165, 35, 2, 1),
-(166, 35, 6, 2),
-(167, 36, 4, 1),
-(168, 36, 5, 2),
-(169, 37, 4, 1),
-(170, 37, 5, 2),
-(171, 38, 6, 2),
-(172, 38, 5, 2),
-(173, 39, 2, 1),
-(174, 40, 4, 1),
-(175, 41, 2, 1),
-(176, 41, 4, 1),
-(177, 41, 6, 2),
-(178, 42, 4, 1),
-(179, 42, 2, 1),
-(180, 43, 5, 2),
-(181, 43, 2, 1),
-(182, 44, 4, 1),
-(183, 44, 5, 2),
-(184, 45, 2, 1),
-(185, 46, 6, 2),
-(186, 46, 5, 2),
-(187, 47, 4, 1),
-(188, 47, 2, 1),
-(189, 47, 5, 2),
-(190, 48, 6, 2),
-(191, 49, 4, 1),
-(192, 50, 5, 2),
-(193, 50, 4, 1),
-(194, 50, 2, 1),
-(195, 51, 2, 1),
-(196, 51, 4, 5),
-(197, 51, 5, 5),
+(98, 1, 4, 1), (99, 2, 2, 1), (100, 2, 4, 1), (101, 3, 6, 2), 
+(102, 3, 4, 1), (103, 4, 6, 2), (104, 4, 2, 1),(105, 5, 5, 2), 
+(106, 6, 2, 1), (107, 7, 2, 1), (108, 7, 5, 2), (109, 7, 4, 1), 
+(110, 8, 2, 1), (111, 9, 6, 2),(112, 9, 5, 2), (113, 9, 2, 1), 
+(114, 10, 2, 1), (115, 11, 2, 1), (116, 12, 2, 1), (117, 12, 5, 2), 
+(118, 12, 6, 2),(119, 13, 2, 1), (120, 13, 5, 2),(121, 14, 2, 1),
+(122, 15, 2, 1),(123, 15, 4, 1),(124, 15, 5, 2),(125, 16, 4, 1),
+(126, 16, 5, 2),(127, 17, 5, 2),(128, 17, 2, 1),(129, 17, 4, 1),
+(130, 18, 4, 1),(131, 18, 5, 2),(132, 19, 5, 2),(133, 19, 4, 1),
+(134, 19, 6, 2),(135, 20, 2, 1),(136, 21, 2, 1),(137, 21, 6, 2),
+(138, 22, 4, 1),(139, 22, 5, 2),(140, 22, 6, 2),(141, 23, 5, 2),
+(142, 24, 4, 1),(143, 25, 5, 2),(144, 25, 2, 1),(145, 26, 5, 2),
+(146, 26, 6, 2),(147, 27, 2, 1),(148, 27, 5, 2),(149, 27, 4, 1),
+(150, 28, 2, 1),(151, 28, 6, 2),(152, 28, 4, 1),(153, 29, 2, 1),
+(154, 30, 4, 1),(155, 30, 6, 2),(156, 30, 5, 2),(157, 31, 4, 1),
+(158, 31, 5, 2),(159, 31, 6, 2),(160, 32, 5, 2),(161, 33, 6, 2),
+(162, 33, 4, 1),(163, 33, 2, 1),(164, 34, 6, 2),(165, 35, 2, 1),
+(166, 35, 6, 2),(167, 36, 4, 1),(168, 36, 5, 2),(169, 37, 4, 1),
+(170, 37, 5, 2),(171, 38, 6, 2),(172, 38, 5, 2),(173, 39, 2, 1),
+(174, 40, 4, 1),(175, 41, 2, 1),(176, 41, 4, 1),(177, 41, 6, 2),
+(178, 42, 4, 1),(179, 42, 2, 1),(180, 43, 5, 2),(181, 43, 2, 1),
+(182, 44, 4, 1),(183, 44, 5, 2),(184, 45, 2, 1),(185, 46, 6, 2),
+(186, 46, 5, 2),(187, 47, 4, 1),(188, 47, 2, 1),(189, 47, 5, 2),
+(190, 48, 6, 2),(191, 49, 4, 1),(192, 50, 5, 2),(193, 50, 4, 1),
+(194, 50, 2, 1),(195, 51, 2, 1),(196, 51, 4, 5),(197, 51, 5, 5),
 (198, 51, 6, 5);
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `pengajuan_konflik`
---
-
 CREATE TABLE `pengajuan_konflik` (
   `id_pengajuan_konflik` bigint(20) UNSIGNED NOT NULL,
   `id_konflik` bigint(20) UNSIGNED NOT NULL,
   `id_pengajuan` bigint(20) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `rekomendasi`
---
-
 CREATE TABLE `rekomendasi` (
   `id_rekomendasi` bigint(20) UNSIGNED NOT NULL,
   `id_pengajuan` bigint(20) UNSIGNED NOT NULL,
@@ -420,10 +272,7 @@ CREATE TABLE `rekomendasi` (
   `batas_waktu` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
 -- Dumping data for table `rekomendasi`
---
-
 INSERT INTO `rekomendasi` (`id_rekomendasi`, `id_pengajuan`, `id_user_laboran`, `catatan`, `status`, `waktu_dibuat`, `waktu_dikirim`, `batas_waktu`) VALUES
 (1, 1, 2, 'Data historis/dummy untuk kebutuhan pengujian laporan.', 'Disetujui', '2026-09-26 09:00:00', '2026-09-26 14:00:00', '2026-09-28 09:00:00'),
 (2, 2, 2, 'Data historis/dummy untuk kebutuhan pengujian laporan.', 'Disetujui', '2026-09-27 11:15:00', '2026-09-27 14:15:00', '2026-09-29 11:15:00'),
@@ -475,13 +324,9 @@ INSERT INTO `rekomendasi` (`id_rekomendasi`, `id_pengajuan`, `id_user_laboran`, 
 (48, 48, 2, 'Data historis/dummy untuk kebutuhan pengujian laporan.', 'Menunggu', '2026-11-23 11:00:00', NULL, '2026-11-25 11:00:00'),
 (49, 49, 2, 'Data historis/dummy untuk kebutuhan pengujian laporan.', 'Menunggu', '2026-11-24 08:00:00', NULL, '2026-11-26 08:00:00'),
 (50, 50, 2, 'Data historis/dummy untuk kebutuhan pengujian laporan.', 'Menunggu', '2026-11-25 14:45:00', NULL, '2026-11-27 14:45:00');
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `skor_pengajuan`
---
-
 CREATE TABLE `skor_pengajuan` (
   `id_score_pengajuan` bigint(20) UNSIGNED NOT NULL,
   `id_pengajuan` bigint(20) UNSIGNED NOT NULL,
@@ -492,10 +337,7 @@ CREATE TABLE `skor_pengajuan` (
   `waktu_perhitungan_dilakukan` datetime NOT NULL DEFAULT current_timestamp()
 ) ;
 
---
 -- Dumping data for table `skor_pengajuan`
---
-
 INSERT INTO `skor_pengajuan` (`id_score_pengajuan`, `id_pengajuan`, `skor_jenis_kegiatan`, `skor_fasilitas`, `skor_akhir`, `prioritas`, `waktu_perhitungan_dilakukan`) VALUES
 (1, 1, 97.70, 96.04, 96.87, 1, '2026-09-26 09:10:00'),
 (2, 2, 83.04, 83.17, 83.11, 2, '2026-09-27 11:25:00'),
@@ -548,13 +390,9 @@ INSERT INTO `skor_pengajuan` (`id_score_pengajuan`, `id_pengajuan`, `skor_jenis_
 (49, 49, 75.97, 53.11, 64.54, 1, '2026-11-24 08:10:00'),
 (50, 50, 92.48, 69.47, 80.97, 2, '2026-11-25 14:55:00'),
 (51, 51, 15.00, 5.84, 20.84, 4, '2026-11-27 08:10:12');
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `users`
---
-
 CREATE TABLE `users` (
   `id_user` bigint(20) UNSIGNED NOT NULL,
   `role` varchar(30) NOT NULL,
@@ -565,10 +403,7 @@ CREATE TABLE `users` (
   `status` varchar(30) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
 -- Dumping data for table `users`
---
-
 INSERT INTO `users` (`id_user`, `role`, `nip_npm`, `nama`, `no_telepon`, `password`, `status`) VALUES
 (1, 'kepala_lab', '001', 'Kepala Laboratorium', '', '$2y$12$9THIu8abnLTxubAf.toK/ulgdXvTnobQumqYBXJoxPapScdIvjD8y', 'aktif'),
 (2, 'laboran', '002', 'Laboran SILAB', '', '$2y$12$9THIu8abnLTxubAf.toK/ulgdXvTnobQumqYBXJoxPapScdIvjD8y', 'aktif'),
@@ -583,13 +418,9 @@ INSERT INTO `users` (`id_user`, `role`, `nip_npm`, `nama`, `no_telepon`, `passwo
 (11, 'pengguna', '07352411002', 'Arini', '', '$2y$12$9THIu8abnLTxubAf.toK/ulgdXvTnobQumqYBXJoxPapScdIvjD8y', 'aktif'),
 (12, 'pengguna', '07352411011', 'Syifa', '', '$2y$12$9THIu8abnLTxubAf.toK/ulgdXvTnobQumqYBXJoxPapScdIvjD8y', 'aktif'),
 (13, 'pengguna', '07352411012', 'Lisya', '', '$2y$12$9THIu8abnLTxubAf.toK/ulgdXvTnobQumqYBXJoxPapScdIvjD8y', 'aktif');
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `validasi_booking`
---
-
 CREATE TABLE `validasi_booking` (
   `id_validasi_booking` bigint(20) UNSIGNED NOT NULL,
   `id_booking` bigint(20) UNSIGNED NOT NULL,
@@ -599,10 +430,7 @@ CREATE TABLE `validasi_booking` (
   `waktu_dibuat` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
 -- Dumping data for table `validasi_booking`
---
-
 INSERT INTO `validasi_booking` (`id_validasi_booking`, `id_booking`, `id_user_laboran`, `status`, `waktu_validasi`, `waktu_dibuat`) VALUES
 (1, 1, 2, 'Disetujui', '2026-09-26 11:00:00', '2026-09-26 11:00:00'),
 (2, 2, 2, 'Disetujui', '2026-09-27 13:15:00', '2026-09-27 13:15:00'),
@@ -641,280 +469,180 @@ INSERT INTO `validasi_booking` (`id_validasi_booking`, `id_booking`, `id_user_la
 (35, 35, 2, 'Disetujui', '2026-11-07 12:30:00', '2026-11-07 12:30:00'),
 (36, 36, 2, 'digunakan', '2026-11-27 08:11:16', '2026-11-27 08:11:07');
 
---
--- Indexes for dumped tables
---
-
---
 -- Indexes for table `alternatif_rekomendasi`
---
 ALTER TABLE `alternatif_rekomendasi`
   ADD PRIMARY KEY (`id_alternatif_rekomendasi`),
   ADD KEY `idx_alternatif_rekomendasi` (`id_rekomendasi`);
 
---
 -- Indexes for table `aturan`
---
-ALTER TABLE `aturan`
-  ADD PRIMARY KEY (`id_aturan`);
+ALTER TABLE `aturan` ADD PRIMARY KEY (`id_aturan`);
 
---
--- Indexes for table `aturan_kriteria`
---
-ALTER TABLE `aturan_kriteria`
-  ADD PRIMARY KEY (`id_aturan_kriteria`),
-  ADD KEY `idx_id_aturan` (`id_aturan`);
 
---
+ALTER TABLE `aturan_kriteria` ADD PRIMARY KEY (`id_aturan_kriteria`),
+   ADD KEY `idx_id_aturan` (`id_aturan`);
+
 -- Indexes for table `booking`
---
-ALTER TABLE `booking`
-  ADD PRIMARY KEY (`id_booking`),
+ALTER TABLE `booking` ADD PRIMARY KEY (`id_booking`),
   ADD UNIQUE KEY `uq_booking_pengajuan` (`id_pengajuan`);
 
---
 -- Indexes for table `fasilitas`
---
-ALTER TABLE `fasilitas`
-  ADD PRIMARY KEY (`id_fasilitas`),
+ALTER TABLE `fasilitas`ADD PRIMARY KEY (`id_fasilitas`),
   ADD UNIQUE KEY `unique_nama_fasilitas` (`nama_fasilitas`);
 
---
 -- Indexes for table `konflik`
---
 ALTER TABLE `konflik`
-  ADD PRIMARY KEY (`id_konflik`),
-  ADD KEY `idx_konflik_laboran` (`id_user_laboran`),
+  ADD PRIMARY KEY (`id_konflik`),ADD KEY `idx_konflik_laboran` (`id_user_laboran`),
   ADD KEY `idx_konflik_pengajuan` (`id_pengajuan_terpilih`),
   ADD KEY `idx_konflik_kepala_lab` (`id_user_kepala_lab`);
 
---
 -- Indexes for table `pengajuan`
---
 ALTER TABLE `pengajuan`
   ADD PRIMARY KEY (`id_pengajuan`),
   ADD KEY `idx_pengajuan_user` (`id_user`);
 
---
 -- Indexes for table `pengajuan_aturan`
---
-ALTER TABLE `pengajuan_aturan`
-  ADD PRIMARY KEY (`id_pengajuan_aturan`),
+ALTER TABLE `pengajuan_aturan` ADD PRIMARY KEY (`id_pengajuan_aturan`),
   ADD UNIQUE KEY `uk_pengajuan_kriteria` (`id_pengajuan`,`id_aturan_kriteria`),
   ADD KEY `fk_pa_kriteria` (`id_aturan_kriteria`);
 
---
 -- Indexes for table `pengajuan_fasilitas`
---
 ALTER TABLE `pengajuan_fasilitas`
   ADD PRIMARY KEY (`id_pengajuan_fasilitas`),
   ADD UNIQUE KEY `uq_pengajuan_fasilitas` (`id_pengajuan`,`id_fasilitas`),
   ADD KEY `fk_pf_fasilitas` (`id_fasilitas`);
 
---
 -- Indexes for table `pengajuan_konflik`
---
 ALTER TABLE `pengajuan_konflik`
   ADD PRIMARY KEY (`id_pengajuan_konflik`),
   ADD UNIQUE KEY `uk_konflik_pengajuan` (`id_konflik`,`id_pengajuan`),
   ADD KEY `idx_pk_pengajuan` (`id_pengajuan`);
-
---
+  
 -- Indexes for table `rekomendasi`
---
 ALTER TABLE `rekomendasi`
   ADD PRIMARY KEY (`id_rekomendasi`),
   ADD KEY `idx_rekomendasi_pengajuan` (`id_pengajuan`),
   ADD KEY `idx_rekomendasi_laboran` (`id_user_laboran`);
 
---
 -- Indexes for table `skor_pengajuan`
---
 ALTER TABLE `skor_pengajuan`
   ADD PRIMARY KEY (`id_score_pengajuan`),
   ADD UNIQUE KEY `uq_score_pengajuan` (`id_pengajuan`);
 
---
 -- Indexes for table `users`
---
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id_user`),
   ADD UNIQUE KEY `nip_npm` (`nip_npm`);
 
---
 -- Indexes for table `validasi_booking`
---
 ALTER TABLE `validasi_booking`
   ADD PRIMARY KEY (`id_validasi_booking`),
   ADD UNIQUE KEY `uq_validasi_booking` (`id_booking`),
   ADD KEY `fk_validasi_laboran` (`id_user_laboran`);
 
---
--- AUTO_INCREMENT for dumped tables
---
-
---
 -- AUTO_INCREMENT for table `alternatif_rekomendasi`
---
 ALTER TABLE `alternatif_rekomendasi`
   MODIFY `id_alternatif_rekomendasi` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
 -- AUTO_INCREMENT for table `aturan`
---
 ALTER TABLE `aturan`
   MODIFY `id_aturan` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
 -- AUTO_INCREMENT for table `aturan_kriteria`
---
 ALTER TABLE `aturan_kriteria`
   MODIFY `id_aturan_kriteria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
 -- AUTO_INCREMENT for table `booking`
---
 ALTER TABLE `booking`
   MODIFY `id_booking` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
---
 -- AUTO_INCREMENT for table `fasilitas`
---
 ALTER TABLE `fasilitas`
   MODIFY `id_fasilitas` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
 -- AUTO_INCREMENT for table `konflik`
---
 ALTER TABLE `konflik`
   MODIFY `id_konflik` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
 -- AUTO_INCREMENT for table `pengajuan`
---
 ALTER TABLE `pengajuan`
   MODIFY `id_pengajuan` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
 
---
 -- AUTO_INCREMENT for table `pengajuan_aturan`
---
 ALTER TABLE `pengajuan_aturan`
   MODIFY `id_pengajuan_aturan` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
---
 -- AUTO_INCREMENT for table `pengajuan_fasilitas`
---
 ALTER TABLE `pengajuan_fasilitas`
   MODIFY `id_pengajuan_fasilitas` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
 -- AUTO_INCREMENT for table `pengajuan_konflik`
---
 ALTER TABLE `pengajuan_konflik`
   MODIFY `id_pengajuan_konflik` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
 -- AUTO_INCREMENT for table `rekomendasi`
---
 ALTER TABLE `rekomendasi`
   MODIFY `id_rekomendasi` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
---
 -- AUTO_INCREMENT for table `skor_pengajuan`
---
 ALTER TABLE `skor_pengajuan`
   MODIFY `id_score_pengajuan` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
 -- AUTO_INCREMENT for table `users`
---
 ALTER TABLE `users`
   MODIFY `id_user` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
---
 -- AUTO_INCREMENT for table `validasi_booking`
---
 ALTER TABLE `validasi_booking`
   MODIFY `id_validasi_booking` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
---
--- Constraints for dumped tables
---
-
---
 -- Constraints for table `alternatif_rekomendasi`
---
 ALTER TABLE `alternatif_rekomendasi`
   ADD CONSTRAINT `fk_alternatif_rekomendasi` FOREIGN KEY (`id_rekomendasi`) REFERENCES `rekomendasi` (`id_rekomendasi`) ON DELETE CASCADE ON UPDATE CASCADE;
 
---
 -- Constraints for table `aturan_kriteria`
---
 ALTER TABLE `aturan_kriteria`
   ADD CONSTRAINT `fk_kriteria_aturan` FOREIGN KEY (`id_aturan`) REFERENCES `aturan` (`id_aturan`) ON DELETE CASCADE ON UPDATE CASCADE;
 
---
 -- Constraints for table `booking`
---
 ALTER TABLE `booking`
   ADD CONSTRAINT `fk_booking_pengajuan` FOREIGN KEY (`id_pengajuan`) REFERENCES `pengajuan` (`id_pengajuan`) ON DELETE CASCADE ON UPDATE CASCADE;
 
---
 -- Constraints for table `konflik`
---
 ALTER TABLE `konflik`
   ADD CONSTRAINT `fk_konflik_kepala_lab` FOREIGN KEY (`id_user_kepala_lab`) REFERENCES `users` (`id_user`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_konflik_laboran` FOREIGN KEY (`id_user_laboran`) REFERENCES `users` (`id_user`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_konflik_pengajuan` FOREIGN KEY (`id_pengajuan_terpilih`) REFERENCES `pengajuan` (`id_pengajuan`) ON UPDATE CASCADE;
 
---
 -- Constraints for table `pengajuan`
---
 ALTER TABLE `pengajuan`
   ADD CONSTRAINT `fk_pengajuan_user` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON UPDATE CASCADE;
 
---
 -- Constraints for table `pengajuan_aturan`
---
 ALTER TABLE `pengajuan_aturan`
   ADD CONSTRAINT `fk_pa_kriteria` FOREIGN KEY (`id_aturan_kriteria`) REFERENCES `aturan_kriteria` (`id_aturan_kriteria`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_pa_pengajuan` FOREIGN KEY (`id_pengajuan`) REFERENCES `pengajuan` (`id_pengajuan`) ON DELETE CASCADE ON UPDATE CASCADE;
 
---
 -- Constraints for table `pengajuan_fasilitas`
---
 ALTER TABLE `pengajuan_fasilitas`
   ADD CONSTRAINT `fk_pf_fasilitas` FOREIGN KEY (`id_fasilitas`) REFERENCES `fasilitas` (`id_fasilitas`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_pf_pengajuan` FOREIGN KEY (`id_pengajuan`) REFERENCES `pengajuan` (`id_pengajuan`) ON DELETE CASCADE ON UPDATE CASCADE;
 
---
 -- Constraints for table `pengajuan_konflik`
---
 ALTER TABLE `pengajuan_konflik`
   ADD CONSTRAINT `fk_pk_konflik` FOREIGN KEY (`id_konflik`) REFERENCES `konflik` (`id_konflik`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_pk_pengajuan` FOREIGN KEY (`id_pengajuan`) REFERENCES `pengajuan` (`id_pengajuan`) ON UPDATE CASCADE;
 
---
 -- Constraints for table `rekomendasi`
---
 ALTER TABLE `rekomendasi`
   ADD CONSTRAINT `fk_rekomendasi_laboran` FOREIGN KEY (`id_user_laboran`) REFERENCES `users` (`id_user`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_rekomendasi_pengajuan` FOREIGN KEY (`id_pengajuan`) REFERENCES `pengajuan` (`id_pengajuan`) ON UPDATE CASCADE;
 
---
 -- Constraints for table `skor_pengajuan`
---
 ALTER TABLE `skor_pengajuan`
   ADD CONSTRAINT `fk_score_pengajuan` FOREIGN KEY (`id_pengajuan`) REFERENCES `pengajuan` (`id_pengajuan`) ON DELETE CASCADE ON UPDATE CASCADE;
 
---
 -- Constraints for table `validasi_booking`
---
 ALTER TABLE `validasi_booking`
   ADD CONSTRAINT `fk_validasi_booking` FOREIGN KEY (`id_booking`) REFERENCES `booking` (`id_booking`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_validasi_laboran` FOREIGN KEY (`id_user_laboran`) REFERENCES `users` (`id_user`) ON UPDATE CASCADE;
 COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

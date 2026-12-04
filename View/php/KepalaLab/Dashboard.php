@@ -331,37 +331,31 @@ $nipKepalaLab = $user["nip_npm"] ?? "-";
 
               <h3>
                 <i class="bi bi-list"></i>
-                Aturan Prioritas (P1 – P4)
+                Kategori Kegiatan (K1 – K4)
               </h3>
-
-              <span class="automatic-label">Otomatis</span>
 
             </div>
 
             <div class="priority-list">
 
               <div class="priority-item">
-                <span class="priority-badge p2">P1</span>
+                <span class="priority-badge p2">K1</span>
                 <strong>Kelas Pengganti</strong>
-                <small>Tingkat 1</small>
               </div>
 
               <div class="priority-item">
-                <span class="priority-badge p3">P2</span>
+                <span class="priority-badge p3">K2</span>
                 <strong>Asistensi & Responsi</strong>
-                <small>Tingkat 2</small>
               </div>
 
               <div class="priority-item">
-                <span class="priority-badge p4">P3</span>
+                <span class="priority-badge p4">K3</span>
                 <strong>Kegiatan Asistensi & HMTI</strong>
-                <small>Tingkat 3</small>
               </div>
 
               <div class="priority-item">
-                <span class="priority-badge p5">P4</span>
+                <span class="priority-badge p5">K4</span>
                 <strong>Belajar Mandiri</strong>
-                <small>Tingkat 4</small>
               </div>
 
             </div>

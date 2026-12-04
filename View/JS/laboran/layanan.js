@@ -3436,8 +3436,7 @@
 
                 kebutuhanKursi: data.kebutuhanKursi,
 
-                alasan:
-                    "Pengajuan tergeser akibat keputusan penyelesaian konflik Kepala Lab.",
+                alasan:"Pengajuan tergeser akibat keputusan penyelesaian konflik Kepala Lab.",
 
                 pengajuanPenggeserId: idTerpilih,
 
@@ -3481,8 +3480,7 @@
         return {
             berhasil: true,
 
-            pesan:
-                "Keputusan konflik dan kasus tergeser berhasil disimpan.",
+            pesan:"Keputusan konflik dan kasus tergeser berhasil disimpan.",
 
             terpilih: idTerpilih,
 
